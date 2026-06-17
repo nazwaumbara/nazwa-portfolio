@@ -1,0 +1,309 @@
+:root{
+  --bg:#f8f6f2;
+  --surface:#ffffff;
+  --surface-2:#f3efe8;
+  --text:#1d1d1f;
+  --text-soft:#6b6b6b;
+  --line:#e4ddd2;
+  --accent:#8b6b43;
+  --accent-soft:#c7a77a;
+  --shadow:0 10px 40px rgba(0,0,0,.04),0 2px 8px rgba(0,0,0,.03);
+  --radius:24px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+background:var(--bg);
+color:var(--text);
+font-family:Inter,sans-serif;
+line-height:1.8;
+overflow-x:hidden;
+}
+.doc{max-width:1200px;margin:auto;padding:0 32px}
+.nav{
+position:sticky;top:0;z-index:999;
+backdrop-filter:blur(18px);
+background:rgba(248,246,242,.9);
+border-bottom:1px solid var(--line);
+}
+.nav-inner{
+max-width:1280px;margin:auto;padding:18px 32px;
+display:flex;justify-content:space-between;align-items:center;
+}
+.nav-mark{font-family:Fraunces,serif;font-size:1.3rem;font-weight:700}
+.nav-mark-dot{color:var(--accent)}
+.nav-links{display:flex;gap:22px;list-style:none}
+.nav-links button{
+border:none;background:none;cursor:pointer;
+font-weight:600;color:var(--text-soft);
+transition:.3s;
+}
+.nav-links button:hover,.nav-links .is-active{color:var(--accent)}
+.nav-toggle{display:none;background:none;border:none;cursor:pointer}
+.nav-toggle span{display:block;width:24px;height:2px;background:#222;margin:5px 0}
+
+.hero{
+min-height:92vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+gap:40px;
+}
+.hero-eyebrow{
+color:var(--accent);
+text-transform:uppercase;
+letter-spacing:.18em;
+font-size:.8rem;
+font-weight:700;
+}
+.hero-name{
+font-family:Fraunces,serif;
+font-size:clamp(4rem,9vw,7rem);
+line-height:.95;
+}
+.hero-location{color:var(--text-soft)}
+.hero-doc,.proj-card,.contact-card,.cred-pub,.cred-col,.edu-thesis{
+background:var(--surface);
+border:1px solid var(--line);
+border-radius:24px;
+box-shadow:var(--shadow);
+}
+.hero-doc{padding:32px}
+.hero-doc-label{
+display:flex;justify-content:space-between;
+font-family:"IBM Plex Mono",monospace;
+font-size:.85rem;margin-bottom:24px;
+}
+.hero-doc-tag{color:var(--accent)}
+.entity{
+display:inline-flex;
+align-items:center;
+gap:8px;
+padding:4px 10px;
+background:#faf8f3;
+border:1px solid #eadfcd;
+border-radius:999px;
+}
+.entity-tag{
+font-size:.65rem;
+text-transform:uppercase;
+color:var(--accent);
+}
+
+.hero-foot{display:flex;gap:16px;flex-wrap:wrap}
+.hero-cta{
+text-decoration:none;
+padding:14px 22px;
+border-radius:999px;
+background:var(--accent);
+color:white;
+font-weight:600;
+}
+.hero-cta-ghost{
+background:white;
+color:var(--text);
+border:1px solid var(--line);
+}
+
+.section{padding:120px 0 0}
+.section-label{
+color:var(--accent);
+font-size:.8rem;
+letter-spacing:.2em;
+text-transform:uppercase;
+margin-bottom:12px;
+font-weight:700;
+}
+.section-title{
+font-family:Fraunces,serif;
+font-size:clamp(2rem,4vw,3.8rem);
+line-height:1.1;
+margin-bottom:18px;
+}
+.section-intro{
+max-width:760px;
+color:var(--text-soft);
+margin-bottom:40px;
+}
+
+.edu-grid,.cred-grid{
+display:grid;
+grid-template-columns:1.2fr 1fr;
+gap:24px;
+}
+.edu-thesis,.cred-pub,.cred-col{padding:28px}
+.edu-honors{
+padding:28px;
+list-style:none;
+background:var(--surface);
+border:1px solid var(--line);
+border-radius:24px;
+}
+.edu-honors li+li{margin-top:12px}
+
+.proj-list{display:grid;gap:28px}
+.proj-card{
+display:grid;
+grid-template-columns:180px 1fr;
+overflow:hidden;
+transition:.35s;
+}
+.proj-card:hover{transform:translateY(-6px)}
+.proj-metric{
+background:var(--surface-2);
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+.proj-metric-value{
+font-size:2.8rem;
+font-weight:800;
+color:var(--accent);
+}
+.proj-metric-label{
+font-size:.75rem;
+letter-spacing:.15em;
+text-transform:uppercase;
+}
+.proj-body{padding:34px}
+.proj-head h3{
+font-family:Fraunces,serif;
+font-size:2rem;
+margin-bottom:6px;
+}
+.proj-tagline{color:var(--text-soft)}
+.proj-stack,.skills-chips{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin:18px 0;
+}
+.tag{
+padding:8px 14px;
+border-radius:999px;
+background:#f4efe7;
+font-size:.85rem;
+}
+.proj-points{padding-left:20px}
+.proj-footnote{
+margin-top:16px;
+color:var(--accent);
+font-weight:600;
+}
+
+.exp-timeline{
+border-left:2px solid var(--line);
+padding-left:36px;
+}
+.exp-row{
+position:relative;
+padding-bottom:50px;
+}
+.exp-dot{
+position:absolute;
+left:-45px;
+top:8px;
+width:14px;height:14px;
+border-radius:50%;
+background:var(--accent);
+}
+.exp-period{
+color:var(--accent);
+font-weight:700;
+margin-bottom:10px;
+}
+.exp-role{color:var(--text-soft);margin-bottom:10px}
+
+.skills-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:24px;
+}
+.skills-group{
+background:white;
+padding:24px;
+border:1px solid var(--line);
+border-radius:24px;
+}
+.skills-group-label{
+display:block;
+font-weight:700;
+margin-bottom:16px;
+}
+
+.contact-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:20px;
+}
+.contact-card{
+padding:24px;
+display:flex;
+align-items:center;
+gap:14px;
+text-decoration:none;
+color:inherit;
+transition:.3s;
+}
+.contact-card:hover{
+transform:translateY(-5px);
+}
+.icon{
+width:24px;height:24px;
+fill:currentColor;
+}
+
+.footer{
+margin-top:80px;
+padding:32px 0;
+border-top:1px solid var(--line);
+display:flex;
+justify-content:space-between;
+flex-wrap:wrap;
+gap:10px;
+color:var(--text-soft);
+}
+
+.reveal{
+opacity:0;
+transform:translateY(40px);
+transition:.8s ease;
+}
+.reveal.show{
+opacity:1;
+transform:none;
+}
+
+@media(max-width:900px){
+.proj-card,
+.edu-grid,
+.cred-grid,
+.skills-grid{
+grid-template-columns:1fr;
+}
+.proj-metric{padding:30px}
+.hero-name{font-size:3.5rem}
+.nav-toggle{display:block}
+.nav-links{
+position:absolute;
+top:70px;
+left:0;
+right:0;
+background:white;
+padding:20px;
+display:none;
+flex-direction:column;
+border-bottom:1px solid var(--line);
+}
+.nav-links.open{display:flex}
+}
+
+@media(max-width:640px){
+.doc{padding:0 20px}
+.section{padding-top:90px}
+.hero{min-height:80vh}
+.hero-name{font-size:3rem}
+.footer{flex-direction:column}
+}
